@@ -10,7 +10,6 @@ export class BbcPage {
     public welcomeToBbcMessage: Locator;
     public bbcSignIn: Locator;
     public cookiePopUP: Locator;
-   // public acceptButtonOnCookiePopUP: Locator;
     public email: Locator;
     public notification: Locator;
     public home: Locator;
@@ -41,7 +40,8 @@ export class BbcPage {
     }
 
     public async visit(url?: string): Promise<any> {
-        return this.page.goto(this.url, { waitUntil: 'networkidle' })
+        await this.page.goto(this.url, { waitUntil: 'domcontentloaded' })
+        await expect(this.bbcLogo).toBeVisible();
     }
 
     // Method to click the "Sign In" button and verify the Sign In page is displayed
