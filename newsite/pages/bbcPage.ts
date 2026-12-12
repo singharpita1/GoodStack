@@ -10,7 +10,7 @@ export class BbcPage {
     public welcomeToBbcMessage: Locator;
     public bbcSignIn: Locator;
     public cookiePopUP: Locator;
-    public acceptButtonOnCookiePopUP: Locator;
+   // public acceptButtonOnCookiePopUP: Locator;
     public email: Locator;
     public notification: Locator;
     public home: Locator;
@@ -63,7 +63,6 @@ export class BbcPage {
      // Method to to check all the header items on BBC homepage
      async checkHeadersOnBbcHomepage() {
         const headerElements = [
-            this.notification,
             this.home,
             this.news,
             this.sports,

@@ -6,7 +6,7 @@
 
 import { expect, test } from '@playwright/test'
 import { BbcPage } from '../pages/bbcPage';
-import { waitForDebugger } from 'inspector';
+//import { waitForDebugger } from 'inspector';
 
 test.describe.configure({ mode: 'parallel' });
 test.describe('execute', () => {
