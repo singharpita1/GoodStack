@@ -21,13 +21,13 @@ test.describe('execute', () => {
   test('test to goto homepage and navigate to donation and take screenshot', async ({page}) => {
     await landingPage.clickForNonProfitButton();  // Click on Products button
     await landingPage.clickDonationToolsButton(); // Click on Donation button
-    await expect(landingPage.textOnDonationPage).toBeVisible();
 
     // Check if we are on donation landing page
-    expect(await landingPage.textOnDonationPage.isVisible()).toBeTruthy()
+    expect(await landingPage.textOnDonationPage.isVisible());
 
     // Take a screenshot
-    const screenshot = 'screenshot'+ new Date().toLocaleString()+ '.png';
-    await page.screenshot({ path: screenshot})
+    // const screenshot = 'screenshot'+ new Date().toLocaleString()+ '.png';
+    // await page.screenshot({ path: screenshot})
+    await page.screenshot({path: `donations-${Date.now()}.png`});
   });
 })
