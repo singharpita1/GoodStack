@@ -15,12 +15,6 @@ export class LandingPage {
     this.textOnDonationPage = this.page.getByText('Raise more, stress less');
   }
 
-  // //open Donation Page
-  // async openDonationsPage() {
-    
-  //   await this.page.getByRole('button', { name: 'Fundraising Arrow down' }).click();
-    
-  // }
   // Method to go to the "Non profit" page
   async clickForNonProfitButton() {
     await this.page.getByRole('link', { name: 'For nonprofits' }).click();

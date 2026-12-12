@@ -37,12 +37,11 @@ test.describe('execute', () => {
     const bbcNewsUrl = "https://www.bbc.co.uk/news";
 
     await expect(bbcPage.bbcLogo).toBeVisible(); // Check BBC logo is visbile
-    expect(bbcPage.url).toContain(bbcUrl);
+    await expect(page).toHaveURL(bbcUrl);
     await bbcPage.news.click();
-    const currentUrl = page.url();
-    expect(currentUrl).toContain(bbcNewsUrl);
+    await expect(page).toHaveURL(bbcNewsUrl);
     await bbcPage.bbcLogo.click();
-    expect(page.url()).toContain(bbcUrl);
+    await expect(page).toHaveURL(bbcUrl);
   });
 
 
