@@ -1,5 +1,5 @@
 # Use the official Playwright image
-FROM mcr.microsoft.com/playwright:v1.41.0
+FROM mcr.microsoft.com/playwright:v1.66.0-noble
 
 # Set working directory
 WORKDIR /app
