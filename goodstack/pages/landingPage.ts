@@ -2,7 +2,6 @@ import { Page } from '@playwright/test';
 
 export class LandingPage {
   private page: Page;
-  private productsButton: any;
   private donationsButton: any;
   public textOnDonationPage: any;
 
@@ -10,7 +9,6 @@ export class LandingPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.productsButton = this.page.getByRole('button', { name: 'Products Arrow down'})
     this.donationsButton = this.page.getByRole('menuitem', { name: 'Donations Send donations to'});
     this.textOnDonationPage = this.page.getByText('Raise more, stress less');
   }

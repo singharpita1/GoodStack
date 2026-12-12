@@ -23,7 +23,7 @@ test.describe('execute', () => {
     await landingPage.clickDonationToolsButton(); // Click on Donation button
 
     // Check if we are on donation landing page
-    await expect(landingPage.textOnDonationPage.isVisible());
+    await expect(landingPage.textOnDonationPage).toBeVisible();
 
     // Take a screenshot
     await page.screenshot({path: `donations-${Date.now()}.png`});
