@@ -10,7 +10,7 @@ on:
 jobs:
   test:
     name: Test - ${{ matrix.suite }}
-    runs-on: [self-hosted, linux, uk]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
 
     strategy:
