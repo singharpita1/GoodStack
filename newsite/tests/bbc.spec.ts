@@ -31,44 +31,18 @@ test.describe('execute', () => {
   });
 
   // Navigate to the BBC website and verify that clicking the logo redirects to the correct page
-  // test('check that clicking the BBC logo navigates to the correct page.', async ({page}) => {
+  test('check that clicking the BBC logo navigates to the correct page.', async ({page}) => {
     
-  //   const bbcUrl = "https://www.bbc.co.uk/";
-  //   const bbcNewsUrl = "https://www.bbc.co.uk/news";
+    const bbcUrl = "https://www.bbc.co.uk/";
+    const bbcNewsUrl = "https://www.bbc.co.uk/news";
 
-  //   await expect(bbcPage.bbcLogo).toBeVisible(); // Check BBC logo is visbile
-  //   await expect(page).toHaveURL(bbcUrl);
-  //   await bbcPage.news.click();
-  //   await expect(page).toHaveURL(bbcNewsUrl);
-  //   await bbcPage.bbcLogo.click();
-  //   await expect(page).toHaveURL(bbcUrl);
-  // });
-
-
-test('navigate to BBC News and return to homepage', async ({ page }) => {
-
-    await expect(bbcPage.bbcLogo).toBeVisible();
-
-    // Allow either UK or international BBC website
-    await expect(page).toHaveURL(
-        /^https:\/\/www\.bbc\.(co\.uk|com)\/?$/
-    );
-
-    // Navigate to News
+    await expect(bbcPage.bbcLogo).toBeVisible(); // Check BBC logo is visbile
+    await expect(page).toHaveURL(bbcUrl);
     await bbcPage.news.click();
-
-    await expect(page).toHaveURL(
-        /^https:\/\/www\.bbc\.(co\.uk|com)\/news\/?$/
-    );
-
-    // Return to the homepage
+    await expect(page).toHaveURL(bbcNewsUrl);
     await bbcPage.bbcLogo.click();
-
-    await expect(page).toHaveURL(
-        /^https:\/\/www\.bbc\.(co\.uk|com)\/?$/
-    );
-});
-
+    await expect(page).toHaveURL(bbcUrl);
+  });
 
 
   // Verify that clicking the Sign In button navigates to the login page.
