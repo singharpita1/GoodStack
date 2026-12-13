@@ -9,7 +9,6 @@ export class LandingPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.donationsButton = this.page.getByRole('menuitem', { name: 'Donations Send donations to'});
     this.textOnDonationPage = this.page.getByText('Raise more, stress less');
   }
 

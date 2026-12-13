@@ -32,16 +32,21 @@ const config: PlaywrightTestConfig = {
   reporter: process.env.CI ? [['html', { open: 'never' }], ['list']] : 'line',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+    baseURL: 'https://www.bbc.co.uk/',
+    locale: 'en-GB',
+    timezoneId: 'Europe/London',
+    geolocation: {
+        latitude: 51.5074,
+        longitude: -0.1278
+    },
+    permissions: ['geolocation'],
+      /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    video: 'on-first-retry',
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
     /* Maximum time each action such as `click()` can take. Defaults to 0 (no limit). */
     actionTimeout: 0,
     /* Base URL to use in actions like `await page.goto('/')`. */
-    baseURL: 'https://goodstack.io/',
-
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
-    video: 'on-first-retry',
-
-    screenshot: 'only-on-failure',
   },
 
   /* Configure projects for major browsers */
