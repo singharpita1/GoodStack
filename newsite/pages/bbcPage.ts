@@ -39,10 +39,21 @@ export class BbcPage {
         this.bitSize = this.page.getByTestId('header-content').getByRole('link', { name: 'Bitesize' });
     }
 
-    public async visit(url?: string): Promise<any> {
-        await this.page.goto(this.url, { waitUntil: 'domcontentloaded' })
-        await expect(this.bbcLogo).toBeVisible();
-    }
+    // public async visit(url?: string): Promise<any> {
+    //     await this.page.goto(this.url, { waitUntil: 'domcontentloaded' })
+    //     await expect(this.bbcLogo).toBeVisible();
+    // }
+
+    async visit() {
+    await this.page.goto(this.url, {
+        waitUntil: 'domcontentloaded'
+    });
+
+    await expect(this.bbcLogo).toBeVisible();
+
+    // Check which BBC website was loaded
+    console.log('Actual BBC URL:', this.page.url());
+    }   
 
     // Method to click the "Sign In" button and verify the Sign In page is displayed
     async clickSignInAndCheckLoginPageIsDisplayed() {
