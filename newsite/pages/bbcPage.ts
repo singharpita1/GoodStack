@@ -23,7 +23,7 @@ export class BbcPage {
 
     constructor(page: Page) {
         this.page = page
-        this.url = 'https://www.bbc.com/'
+        this.url = 'https://www.bbc.co.uk/'
         this.bbcLogo = this.page.getByRole('link', { name: 'BBC Homepage' });
         this.welcomeToBbcMessage = this.page.getByText('Welcome to the BBC');
         this.bbcSignIn = this.page.getByRole('link', { name: 'Sign in' });
