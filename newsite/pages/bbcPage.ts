@@ -34,7 +34,7 @@ export class BbcPage {
         this.cookiePopUP = this.page.getByRole('region', { name: 'Cookies on the BBC website' });
         this.email = this.page.getByTestId('input');
         this.notification = this.page.getByRole('link', { name: 'Notifications' });
-        this.home = this.page.getByTestId('header-content').getByRole('link', { name: 'Home', exact: true });
+        this.home = this.home = this.page.getByRole('link', {name: 'Home',exact: true}).first();
         this.news = this.page.getByRole('link', { name: 'News',exact: true }).first();
         this.sports = this.page.getByTestId('header-content').getByRole('link', { name: 'Sport' });
         this.weather = this.page.getByTestId('header-content').getByRole('link', { name: 'Weather' });
@@ -150,6 +150,12 @@ async checkHeadersOnBbcHomepage() {
         const hostname = new URL(this.page.url()).hostname;
 
         expect(['www.bbc.co.uk', 'www.bbc.com']).toContain(hostname);
+        console.log('Current URL:', this.page.url());
+
+console.log(
+    'Visible navigation links:',
+    await this.page.locator('nav a:visible').allTextContents()
+);
 
         const headerElements =
             hostname === 'www.bbc.co.uk'
