@@ -40,7 +40,8 @@ test('navigate to BBC News and return to homepage', async ({ page }) => {
         /^https:\/\/www\.bbc\.(co\.uk|com)\/news\/?$/
     );
 
-    await bbcPage.bbcLogo.click();
+    //await bbcPage.bbcLogo.click();
+    await page.getByRole('navigation', { name: 'BBC', exact: true }).getByRole('link', { name: 'Home', exact: true }).click();
 
     await expect(page).toHaveURL(
         /^https:\/\/www\.bbc\.(co\.uk|com)\/?$/
