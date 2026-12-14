@@ -128,14 +128,4 @@ console.log(
         intervals: [500, 1000, 2000]
     });
 }
-
-
-async returnToHomepage() {
-    await this.page.getByRole('link', {
-        name: 'BBC',
-        exact: true
-    }).click();
-}
-
-
 }
