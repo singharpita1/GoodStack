@@ -23,7 +23,7 @@ export class BbcPage {
 
     constructor(page: Page) {
         this.page = page
-        this.url = 'https://www.bbc.co.uk/'
+        this.url = 'https://www.bbc.com/'
         this.bbcLogo = this.page.getByRole('link', { name: 'BBC Homepage' });
         this.welcomeToBbcMessage = this.page.getByText('Welcome to the BBC');
         this.bbcSignIn = this.page.getByRole('link', { name: 'Sign in' });
@@ -99,6 +99,15 @@ export class BbcPage {
     //     // International BBC navigation
     //     expect(currentUrl.hostname).toBe('www.bbc.com');
     //     await expect(this.bbcLogo).toBeVisible();}
+    
     }
+
+async returnToHomepage() {
+    await this.page.getByRole('link', {
+        name: 'BBC',
+        exact: true
+    }).click();
+}
+
 
 }
