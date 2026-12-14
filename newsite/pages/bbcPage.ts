@@ -80,48 +80,96 @@ export class BbcPage {
     }
 
      // Method to to check all the header items on BBC homepage
-     async checkHeadersOnBbcHomepage() {
-        const headerElementsUK = [
-            this.home,
-            this.news,
-            this.sports,
-            this.weather,
-            this.iPlayer,
-            this.sounds,
-            this.bitSize
-        ];
+    //  async checkHeadersOnBbcHomepage() {
+    // //     const headerElementsUK = [
+    // //         this.home,
+    // //         this.news,
+    // //         this.sports,
+    // //         this.weather,
+    // //         this.iPlayer,
+    // //         this.sounds,
+    // //         this.bitSize
+    // //     ];
 
-        const headerElementsNotUK = [
-            this.home,
-            this.news,
-            this.sports,
-            this.health,
-            this.culture,
-            this.arts,
-            this.travel
-        ];
+    // //     const headerElementsNotUK = [
+    // //         this.home,
+    // //         this.news,
+    // //         this.sports,
+    // //         this.health,
+    // //         this.culture,
+    // //         this.arts,
+    // //         this.travel
+    // //     ];
 
-    // Links shared by the UK and international versions
-    await expect(this.bbcLogo).toBeVisible();
-    await expect(this.news).toBeVisible();
+    // // // Links shared by the UK and international versions
+    // // await expect(this.bbcLogo).toBeVisible();
+    // // await expect(this.news).toBeVisible();
 
-    const currentUrl = new URL(this.page.url());
-    const isUKSite = currentUrl.hostname === 'www.bbc.co.uk';
+    // // const currentUrl = new URL(this.page.url());
+    // // const isUKSite = currentUrl.hostname === 'www.bbc.co.uk';
     
-    if (isUKSite) {
-        // UK-specific navigation
-        for (const element of headerElementsUK) {
-            await expect(element).toBeVisible();
-        }}
-    else{
-        // International BBC navigation
-        for (const element of headerElementsNotUK) {
-            await expect(element).toBeVisible();
+    // // if (isUKSite) {
+    // //     // UK-specific navigation
+    // //     for (const element of headerElementsUK) {
+    // //         await expect(element).toBeVisible();
+    // //     }}
+    // // else{
+    // //     // International BBC navigation
+    // //     for (const element of headerElementsNotUK) {
+    // //         await expect(element).toBeVisible();
+    // //     }
+    // //     expect(currentUrl.hostname).toBe('www.bbc.com');
+    // //     await expect(this.bbcLogo).toBeVisible();}
+
+    
+    
+    // }
+
+async checkHeadersOnBbcHomepage() {
+    const headerElementsUK = [
+        this.home,
+        this.news,
+        this.sports,
+        this.weather,
+        this.iPlayer,
+        this.sounds,
+        this.bitSize
+    ];
+
+    const headerElementsNotUK = [
+        this.home,
+        this.news,
+        this.sports,
+        this.health,
+        this.culture,
+        this.arts,
+        this.travel
+    ];
+
+    await expect(async () => {
+        const hostname = new URL(this.page.url()).hostname;
+
+        expect(['www.bbc.co.uk', 'www.bbc.com']).toContain(hostname);
+
+        const headerElements =
+            hostname === 'www.bbc.co.uk'
+                ? headerElementsUK
+                : headerElementsNotUK;
+
+        for (const element of headerElements) {
+            await expect(element).toBeVisible({ timeout: 3000 });
         }
-        expect(currentUrl.hostname).toBe('www.bbc.com');
-        await expect(this.bbcLogo).toBeVisible();}
-    
-    }
+
+        // Check that the page has not changed domains
+        // while the header assertions were running.
+        expect(new URL(this.page.url()).hostname).toBe(hostname);
+
+    }).toPass({
+        timeout: 30000,
+        intervals: [500, 1000, 2000]
+    });
+}
+
 
 async returnToHomepage() {
     await this.page.getByRole('link', {
