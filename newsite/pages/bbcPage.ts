@@ -19,6 +19,10 @@ export class BbcPage {
     public iPlayer: Locator;
     public sounds: Locator;
     public bitSize: Locator;
+    public health: Locator;
+    public arts: Locator;
+    public culture: Locator;
+    public travel: Locator;
 
 
     constructor(page: Page) {
@@ -37,6 +41,10 @@ export class BbcPage {
         this.iPlayer = this.page.getByTestId('header-content').getByRole('link', { name: 'iPlayer' });
         this.sounds = this.page.getByTestId('header-content').getByRole('link', { name: 'Sounds' });
         this.bitSize = this.page.getByTestId('header-content').getByRole('link', { name: 'Bitesize' });
+        this.health = this.page.getByTestId('header-content').getByRole('link', { name: 'Health' });
+        this.arts = this.page.getByTestId('header-content').getByRole('link', { name: 'Arts' });
+        this.culture = this.page.getByTestId('header-content').getByRole('link', { name: 'Culture' });
+        this.travel = this.page.getByTestId('header-content').getByRole('link', { name: 'Travel' });
     }
 
     async visit() {
@@ -73,10 +81,24 @@ export class BbcPage {
 
      // Method to to check all the header items on BBC homepage
      async checkHeadersOnBbcHomepage() {
-        const headerElements = [
+        const headerElementsUK = [
             this.home,
             this.news,
-            this.sports
+            this.sports,
+            this.weather,
+            this.iPlayer,
+            this.sounds,
+            this.bitSize
+        ];
+
+        const headerElementsNotUK = [
+            this.home,
+            this.news,
+            this.sports,
+            this.health,
+            this.culture,
+            this.arts,
+            this.travel
         ];
 
     // Links shared by the UK and international versions
@@ -88,11 +110,14 @@ export class BbcPage {
     
     if (isUKSite) {
         // UK-specific navigation
-        for (const element of headerElements) {
+        for (const element of headerElementsUK) {
             await expect(element).toBeVisible();
         }}
     else{
         // International BBC navigation
+        for (const element of headerElementsNotUK) {
+            await expect(element).toBeVisible();
+        }
         expect(currentUrl.hostname).toBe('www.bbc.com');
         await expect(this.bbcLogo).toBeVisible();}
     
