@@ -77,7 +77,6 @@ export class BbcPage {
             this.home,
             this.news,
             this.sports,
-            this.weather,
             this.iPlayer,
             this.sounds,
             this.bitSize
