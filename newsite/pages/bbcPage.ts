@@ -1,5 +1,4 @@
 import { Locator, Page, expect } from '@playwright/test'
-import exp from 'constants';
 
 export class BbcPage {
     page: Page
@@ -36,15 +35,15 @@ export class BbcPage {
         this.notification = this.page.getByRole('link', { name: 'Notifications' });
         this.home = this.home = this.page.getByRole('link', {name: 'Home',exact: true}).first();
         this.news = this.page.getByRole('link', { name: 'News',exact: true }).first();
-        this.sports = this.page.getByTestId('header-content').getByRole('link', { name: 'Sport' });
+        this.sports = this.page.getByRole('link', { name: 'Sport', exact: true }).first();
         this.weather = this.page.getByTestId('header-content').getByRole('link', { name: 'Weather' });
         this.iPlayer = this.page.getByTestId('header-content').getByRole('link', { name: 'iPlayer' });
         this.sounds = this.page.getByTestId('header-content').getByRole('link', { name: 'Sounds' });
         this.bitSize = this.page.getByTestId('header-content').getByRole('link', { name: 'Bitesize' });
-        this.health = this.page.getByTestId('header-content').getByRole('link', { name: 'Health' });
-        this.arts = this.page.getByTestId('header-content').getByRole('link', { name: 'Arts' });
-        this.culture = this.page.getByTestId('header-content').getByRole('link', { name: 'Culture' });
-        this.travel = this.page.getByTestId('header-content').getByRole('link', { name: 'Travel' });
+        this.health = this.page.getByRole('link', { name: 'Health', exact: true }).first();
+        this.arts = this.page.getByRole('link', { name: 'Arts', exact: true }).first();
+        this.culture = this.page.getByRole('link', { name: 'Culture', exact: true }).first();
+        this.travel = this.page.getByRole('link', { name: 'Travel', exact: true }).first();
     }
 
     async visit() {
