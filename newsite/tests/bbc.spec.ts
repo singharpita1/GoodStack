@@ -30,26 +30,8 @@ test.describe('execute', () => {
     await bbcPage.checkHeadersOnBbcHomepage() // Check headers is displayed
   });
 
-  // Navigate to the BBC website and verify that clicking the logo redirects to the correct page
-// test('navigate to BBC News and return to homepage', async ({ page }) => {
-//     await expect(bbcPage.news).toBeVisible();
-
-//     await bbcPage.news.click();
-
-//     await expect(page).toHaveURL(
-//         /^https:\/\/www\.bbc\.(co\.uk|com)\/news\/?$/
-//     );
-
-//     //await bbcPage.bbcLogo.click();
-//     await page.getByRole('navigation', { name: 'BBC', exact: true }).getByRole('link', { name: 'Home', exact: true }).click();
-
-//     await expect(page).toHaveURL(
-//         /^https:\/\/www\.bbc\.(co\.uk|com)\/?$/
-//     );
-// });
-
-
-test('navigate to BBC News and return using browser back', async ({ page }) => {
+  // Navigate to the BBC website and verify that clicking the logo redirects to the correct pag
+  test('navigate to BBC News and return using browser back', async ({ page }) => {
 
     // Verify the News link is visible
     await expect(bbcPage.news).toBeVisible();
@@ -67,13 +49,10 @@ test('navigate to BBC News and return using browser back', async ({ page }) => {
     await expect(page).toHaveURL(
         /^https:\/\/www\.bbc\.(co\.uk|com)\/?$/
     );
-});
+  });
 
-
-
-
-  // Verify that clicking the Sign In button navigates to the login page.
-  test('click on sign in button and check login page is displayed', async ({page}) => {
-   await bbcPage.clickSignInAndCheckLoginPageIsDisplayed() // This function will check login page is displayed
+// Verify that clicking the Sign In button navigates to the login page.
+test('click on sign in button and check login page is displayed', async ({page}) => {
+  await bbcPage.clickSignInAndCheckLoginPageIsDisplayed() // This function will check login page is displayed
   })
-})
+});

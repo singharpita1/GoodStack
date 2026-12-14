@@ -87,18 +87,18 @@ export class BbcPage {
     await expect(this.bbcLogo).toBeVisible();
     await expect(this.news).toBeVisible();
 
-    // const currentUrl = new URL(this.page.url());
-    // const isUKSite = currentUrl.hostname === 'www.bbc.co.uk';
+    const currentUrl = new URL(this.page.url());
+    const isUKSite = currentUrl.hostname === 'www.bbc.co.uk';
     
-    // if (isUKSite) {
-    //     // UK-specific navigation
-    //     for (const element of headerElements) {
-    //         await expect(element).toBeVisible();
-    //     }}
-    // else{
-    //     // International BBC navigation
-    //     expect(currentUrl.hostname).toBe('www.bbc.com');
-    //     await expect(this.bbcLogo).toBeVisible();}
+    if (isUKSite) {
+        // UK-specific navigation
+        for (const element of headerElements) {
+            await expect(element).toBeVisible();
+        }}
+    else{
+        // International BBC navigation
+        expect(currentUrl.hostname).toBe('www.bbc.com');
+        await expect(this.bbcLogo).toBeVisible();}
     
     }
 
