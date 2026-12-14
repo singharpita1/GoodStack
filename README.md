@@ -165,22 +165,13 @@ npx playwright show-report
 The Playwright configuration is also set up to capture screenshots when tests fail, and traces and videos on the first retry.
 
 ## GitHub Actions and CI/CD
+The project uses GitHub Actions to run the GoodStack and BBC Playwright test suites automatically on pushes and pull requests to the main branch.
 
-I have included a GitHub Actions workflow to automate test execution.
+The workflow uses a matrix strategy to execute both test suites as separate jobs inside the official Playwright Docker container.
 
-The workflow is configured to:
+Playwright test reports, screenshots and traces are uploaded as artifacts to help investigate failures.
 
-- Run when code is pushed or a pull request is created against the main branches.
-- Install Node.js and project dependencies.
-- Install Playwright browsers.
-- Execute the GoodStack and BBC test suites.
-- Upload the Playwright HTML report as an artifact.
-
-I have also included a Dockerfile as part of the original technical exercise.
-
-Currently, the GitHub Actions workflow builds a Docker image, but the tests run directly on the GitHub runner rather than inside the container.
-
-This is something I would improve further. I have not yet verified a successful GitHub Actions run.
+Both suites have successfully completed in GitHub Actions.
 
 ## Improvements Made
 
@@ -250,4 +241,4 @@ This project demonstrates my experience with Playwright, TypeScript, Page Object
 
 It also shows how I approach maintaining tests, investigating failures and improving reliability as websites change.
 
-My focus is on keeping automation simple, maintainable and useful for providing feedback on application quality.
+My focus is on keeping automation simple, maintainable and useful for providing feedback on application quality. 
