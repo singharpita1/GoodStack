@@ -78,52 +78,6 @@ export class BbcPage {
         await expect(this.email).toBeVisible();
     }
 
-     // Method to to check all the header items on BBC homepage
-    //  async checkHeadersOnBbcHomepage() {
-    // //     const headerElementsUK = [
-    // //         this.home,
-    // //         this.news,
-    // //         this.sports,
-    // //         this.weather,
-    // //         this.iPlayer,
-    // //         this.sounds,
-    // //         this.bitSize
-    // //     ];
-
-    // //     const headerElementsNotUK = [
-    // //         this.home,
-    // //         this.news,
-    // //         this.sports,
-    // //         this.health,
-    // //         this.culture,
-    // //         this.arts,
-    // //         this.travel
-    // //     ];
-
-    // // // Links shared by the UK and international versions
-    // // await expect(this.bbcLogo).toBeVisible();
-    // // await expect(this.news).toBeVisible();
-
-    // // const currentUrl = new URL(this.page.url());
-    // // const isUKSite = currentUrl.hostname === 'www.bbc.co.uk';
-    
-    // // if (isUKSite) {
-    // //     // UK-specific navigation
-    // //     for (const element of headerElementsUK) {
-    // //         await expect(element).toBeVisible();
-    // //     }}
-    // // else{
-    // //     // International BBC navigation
-    // //     for (const element of headerElementsNotUK) {
-    // //         await expect(element).toBeVisible();
-    // //     }
-    // //     expect(currentUrl.hostname).toBe('www.bbc.com');
-    // //     await expect(this.bbcLogo).toBeVisible();}
-
-    
-    
-    // }
-
 async checkHeadersOnBbcHomepage() {
     const headerElementsUK = [
         this.home,
