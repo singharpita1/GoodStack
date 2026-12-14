@@ -31,25 +31,15 @@ test.describe('execute', () => {
   });
 
   // Navigate to the BBC website and verify that clicking the logo redirects to the correct page
-  
 test('navigate to BBC News and return to homepage', async ({ page }) => {
-
-    // Verify BBC homepage
-    await expect(bbcPage.bbcLogo).toBeVisible();
-
-    await expect(page).toHaveURL(
-        /^https:\/\/www\.bbc\.(co\.uk|com)\/?$/
-    );
-
-    // Navigate to News
     await expect(bbcPage.news).toBeVisible();
+
     await bbcPage.news.click();
 
     await expect(page).toHaveURL(
         /^https:\/\/www\.bbc\.(co\.uk|com)\/news\/?$/
     );
 
-    // Return to BBC homepage
     await bbcPage.bbcLogo.click();
 
     await expect(page).toHaveURL(

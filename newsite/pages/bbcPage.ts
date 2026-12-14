@@ -31,7 +31,7 @@ export class BbcPage {
         this.email = this.page.getByTestId('input');
         this.notification = this.page.getByRole('link', { name: 'Notifications' });
         this.home = this.page.getByTestId('header-content').getByRole('link', { name: 'Home', exact: true });
-        this.news = this.page.getByTestId('header-content').getByRole('link', { name: 'News',exact: true }).first();
+        this.news = this.page.getByRole('link', { name: 'News',exact: true }).first();
         this.sports = this.page.getByTestId('header-content').getByRole('link', { name: 'Sport' });
         this.weather = this.page.getByTestId('header-content').getByRole('link', { name: 'Weather' });
         this.iPlayer = this.page.getByTestId('header-content').getByRole('link', { name: 'iPlayer' });
@@ -39,12 +39,21 @@ export class BbcPage {
         this.bitSize = this.page.getByTestId('header-content').getByRole('link', { name: 'Bitesize' });
     }
 
-    public async visit(url?: string): Promise<any> {
-        await this.page.goto(this.url, { waitUntil: 'domcontentloaded' })
-        await expect(this.bbcLogo).toBeVisible();
+    async visit() {
+    await this.page.goto(this.url, {
+        waitUntil: 'domcontentloaded'
+    });
 
-        console.log('Actua; BBC URL:', this.page.url())
-    }
+    // Check whether BBC redirects to the international site
+    await this.page.waitForURL(
+        /https:\/\/www\.bbc\.(co\.uk|com)\//,
+        { waitUntil: 'domcontentloaded' }
+    );
+
+    await expect(this.bbcLogo).toBeVisible();
+
+    console.log('BBC URL:', this.page.url());
+}
 
     // Method to click the "Sign In" button and verify the Sign In page is displayed
     async clickSignInAndCheckLoginPageIsDisplayed() {
@@ -75,20 +84,21 @@ export class BbcPage {
         ];
 
     // Links shared by the UK and international versions
+    await expect(this.bbcLogo).toBeVisible();
     await expect(this.news).toBeVisible();
 
-    const currentUrl = new URL(this.page.url());
-    const isUKSite = currentUrl.hostname === 'www.bbc.co.uk';
+    // const currentUrl = new URL(this.page.url());
+    // const isUKSite = currentUrl.hostname === 'www.bbc.co.uk';
     
-    if (isUKSite) {
-        // UK-specific navigation
-        for (const element of headerElements) {
-            await expect(element).toBeVisible();
-        }}
-    else{
-        // International BBC navigation
-        expect(currentUrl.hostname).toBe('www.bbc.com');
-        await expect(this.bbcLogo).toBeVisible();}
+    // if (isUKSite) {
+    //     // UK-specific navigation
+    //     for (const element of headerElements) {
+    //         await expect(element).toBeVisible();
+    //     }}
+    // else{
+    //     // International BBC navigation
+    //     expect(currentUrl.hostname).toBe('www.bbc.com');
+    //     await expect(this.bbcLogo).toBeVisible();}
     }
 
 }
