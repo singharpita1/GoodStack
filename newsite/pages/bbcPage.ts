@@ -76,10 +76,7 @@ export class BbcPage {
         const headerElements = [
             this.home,
             this.news,
-            this.sports,
-            this.iPlayer,
-            this.sounds,
-            this.bitSize
+            this.sports
         ];
 
     // Links shared by the UK and international versions
